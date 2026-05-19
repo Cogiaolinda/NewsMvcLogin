@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tin Tức MVC</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav">
+            <a class="logo" asp-controller="Home" asp-action="Index">TinTuc<span>MVC</span></a>
+            <nav>
+                <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Home" asp-action="About">Giới thiệu</a>
+                @if (Context.Session.GetString("UserEmail") != null)
+                {
+                    <span class="hello">
+                        Xin chào, @Context.Session.GetString("UserEmail")
+                    </span>
+
+                    <a asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+                }
+                else
+                {
+            
+                    <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">© 2026 - Website tin tức ASP.NET Core MVC + SQL Server</div>
+    </footer>
+</body>
+</html>

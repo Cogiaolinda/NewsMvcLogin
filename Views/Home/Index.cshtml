@@ -1,0 +1,35 @@
+@model List<NewsArticle>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="hero">
+    <div>
+        <p class="label">Website tin tức đơn giản</p>
+        <h1>Trang tin tức theo mô hình MVC</h1>
+        <p>Có đăng ký, đăng nhập, đăng xuất và kết nối SQL Server bằng Entity Framework Core.</p>
+    </div>
+</section>
+
+<form asp-action="Index" method="get" class="search-box">
+    <input type="text" name="keyword" value="@ViewBag.Keyword" placeholder="Tìm theo tiêu đề hoặc chuyên mục..." />
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<section class="news-grid">
+@foreach (var item in Model)
+{
+    <article class="card">
+        <img src="@item.ImageUrl" alt="@item.Title" />
+        <div class="card-body">
+            <span class="category">@item.Category</span>
+            <h2>@item.Title</h2>
+            <p>@item.Summary</p>
+            <div class="card-footer">
+                <small>@item.PublishedAt.ToString("dd/MM/yyyy")</small>
+                <a asp-action="Details" asp-route-id="@item.Id">Đọc tiếp</a>
+            </div>
+        </div>
+    </article>
+}
+</section>

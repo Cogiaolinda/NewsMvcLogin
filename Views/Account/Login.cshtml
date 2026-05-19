@@ -1,0 +1,15 @@
+<h2>Đăng nhập</h2>
+@if (TempData["Success"] != null)
+{
+    <p style="color: green">@TempData["Success"]</p>
+}
+<form asp-action="Login" method="post">
+    <input name="email" placeholder="Email" />
+    <input name="password" type="password" placeholder="Mật khẩu" />
+    <button type="submit">Đăng nhập</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}

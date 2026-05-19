@@ -1,0 +1,14 @@
+@model NewsArticle
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="detail">
+    <a asp-action="Index" class="back-link">← Quay lại trang chủ</a>
+    <img src="@Model.ImageUrl" alt="@Model.Title" />
+    <span class="category">@Model.Category</span>
+    <h1>@Model.Title</h1>
+    <p class="date">Đăng ngày @Model.PublishedAt.ToString("dd/MM/yyyy")</p>
+    <p class="summary">@Model.Summary</p>
+    <p>@Model.Content</p>
+</article>
