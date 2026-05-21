@@ -13,17 +13,16 @@
             <nav>
                 <a asp-controller="Home" asp-action="Index">Trang chủ</a>
                 <a asp-controller="Home" asp-action="About">Giới thiệu</a>
-                @if (Context.Session.GetString("UserEmail") != null)
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
                 {
                     <span class="hello">
-                        Xin chào, @Context.Session.GetString("UserEmail")
+                        Xin chào, @User.Identity.Name
                     </span>
 
                     <a asp-controller="Account" asp-action="Logout">Đăng xuất</a>
                 }
                 else
                 {
-            
                     <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
                     <a asp-controller="Account" asp-action="Register">Đăng ký</a>
                 }
